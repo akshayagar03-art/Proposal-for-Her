@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Varsha 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #ff5fa2, #140016);
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+.card {
+  background: rgba(0,0,0,0.65);
+  padding: 28px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 0 35px #ff5fa2;
+  width: 90%;
+  max-width: 360px;
+}
+
+img {
+  width: 140px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  color: #ff8ccf;
+  margin-bottom: 10px;
+}
+
+p {
+  opacity: 0.9;
+}
+
+button {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff5fa2;
+  color: white;
+  box-shadow: 0 0 10px #ff5fa2;
+}
+
+#no {
+  background: #444;
+  color: white;
+  position: absolute;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="card" id="screen1">
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+  <h1>Hey Varsha 💖</h1>
+  <p>I made something special just for you…</p>
+  <button onclick="next()">✨ Tap to begin ✨</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="card hidden" id="screen2">
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <h1>Will you be my Valentine, Varsha? 💕</h1>
+  <button id="yes" onclick="yes()">Yes 💖</button>
+  <button id="no" onmouseover="move()">Are you sure? 😅</button>
+</div>
+
+<script>
+function next() {
+  document.getElementById("screen1").classList.add("hidden");
+  document.getElementById("screen2").classList.remove("hidden");
+}
+
+function move() {
+  const btn = document.getElementById("no");
+  btn.style.top = Math.random() * 80 + "%";
+  btn.style.left = Math.random() * 80 + "%";
+}
+
+function yes() {
+  document.body.innerHTML = `
+  <div class="card">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <h1>YAYYY 💖🥰</h1>
+    <p>This made me really happy, Varsha ✨</p>
+  </div>`;
+}
+</script>
+
+</body>
+</html>
